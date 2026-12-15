@@ -2,6 +2,7 @@
 layout: default
 ---
 {% include page-head.html lead=page.summary %}
+{% if page.cover %}<div class="container banner">{% include img.html src=page.cover sizes="(min-width: 1360px) 1280px, 94vw" alt="" eager=true %}</div>{% endif %}
 <div class="container section">
   <div class="content">{{ content }}</div>
   {% if page.gallery %}
@@ -9,9 +10,9 @@ layout: default
   <div class="gallery">
     {%- for photo in page.gallery %}
     {%- capture alt %}{{ page.title }}, зураг {{ forloop.index }}{% endcapture %}
-    <a href="{{ photo | relative_url }}">{% include img.html src=photo w=600 h=600 alt=alt %}</a>
+    <a href="{% include img-url.html src=photo w=1600 %}" data-original="{{ photo | relative_url }}">{% include img.html src=photo sizes="(min-width: 800px) 25vw, 46vw" alt=alt %}</a>
     {%- endfor %}
   </div>
   {% endif %}
-  <p class="after"><a class="button" href="{{ '/contact/' | relative_url }}">Холбоо барих</a></p>
 </div>
+{% include cta.html %}

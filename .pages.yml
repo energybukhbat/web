@@ -125,6 +125,7 @@ content:
       - { name: phones, label: Утас, type: string, list: true }
       - { name: email, label: Имэйл, type: string, required: true }
       - { name: address, label: Хаяг, type: text, required: true }
+      - { name: cta, label: Доод улаан хэсгийн уриалга, type: string, required: true }
       - name: hours
         label: Ажиллах цаг
         type: object

@@ -2,7 +2,7 @@
 layout: default
 ---
 {% include page-head.html lead=content %}
-{% if page.cover %}<div class="container banner">{% include img.html src=page.cover w=1600 alt="" eager=true %}</div>{% endif %}
+{% if page.cover %}<div class="container banner">{% include img.html src=page.cover sizes="(min-width: 1360px) 1280px, 94vw" alt="" eager=true %}</div>{% endif %}
 
 <section class="section container" id="licenses">
   <h2>Гэрчилгээ, тусгай зөвшөөрөл</h2>
@@ -10,7 +10,7 @@ layout: default
   <div class="license split">
     <div>
       <h3>{{ license.title }}</h3>
-      {% if license.file %}<p><a href="{{ license.file | relative_url }}" target="_blank" rel="noopener">Баримтыг үзэх (PDF)</a></p>{% endif %}
+      {% if license.file %}<p><a class="button button-quiet" href="{{ license.file | relative_url }}" target="_blank" rel="noopener">Баримтыг үзэх (PDF)</a></p>{% endif %}
     </div>
     <dl class="facts">
       {%- for fact in license.facts %}
@@ -21,14 +21,14 @@ layout: default
   {%- endfor %}
 </section>
 
-<section class="section section-tint" id="projects">
-  <div class="container">
+<section class="container" id="projects">
+  <div class="panel">
     <h2>Гүйцэтгэсэн ажлууд</h2>
     {%- assign years = site.data.projects | group_by: "year" | sort: "name" | reverse %}
     {%- for group in years %}
     <div class="split year-group">
       <h3 class="year">{{ group.name }} он</h3>
-      <ul class="projects">
+      <ul class="rows">
         {%- for project in group.items %}
         <li><div><h4>{{ project.title }}</h4><p>{{ project.description }}</p></div></li>
         {%- endfor %}
@@ -37,3 +37,5 @@ layout: default
     {%- endfor %}
   </div>
 </section>
+
+{% include cta.html %}

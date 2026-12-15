@@ -2,11 +2,11 @@
 <div class="services">
   {%- for service in services %}
   <a class="service-card" href="{{ service.url | relative_url }}">
-    {%- if service.cover %}
-    <span class="photo">{% include img.html src=service.cover w=900 alt="" %}</span>
-    {%- endif %}
-    <span class="service-title">{{ service.title }}</span>
-    <span class="service-summary">{{ service.summary }}</span>
+    {%- if service.cover %}{% include img.html src=service.cover sizes="(min-width: 800px) 55vw, 94vw" alt="" %}{% endif %}
+    <span class="service-text">
+      <span class="service-title">{{ service.title }}</span>
+      <span class="service-summary">{{ service.summary }}</span>
+    </span>
   </a>
   {%- endfor %}
 </div>

@@ -31,5 +31,6 @@
 
 - Агуулга: `_data/`, `_news/`, `_services/`, `_team/`, үндсэн `*.md` файлууд
 - Загвар: `_layouts/`, `_includes/`, `assets/css/style.css`
+- Зураг хурдасгах: `sh bin/images.sh` (шинэ зургийн жижиг хувилбаруудыг `assets/img/`-д бэлдэнэ; ажиллуулаагүй үед weserv.nl-ээр дамжиж багасна)
 - Редакторын маягт: `.pages.yml`
 - Өөрийн компьютер дээр ажиллуулах: `bundle install && bundle exec jekyll serve`

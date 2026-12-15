@@ -1,8 +1,2 @@
-{%- comment -%} Зургийг weserv.nl-ээр багасгаж үзүүлнэ; тэр нь ажиллахгүй бол эх зургийг харуулна. w заавал, h байвал тайрна. {%- endcomment -%}
-{%- assign original = include.src | relative_url -%}
-{%- if jekyll.environment == "production" -%}
-{%- capture resized -%}https://images.weserv.nl/?url={{ include.src | absolute_url | remove: "https://" | url_encode }}&amp;w={{ include.w }}{% if include.h %}&amp;h={{ include.h }}&amp;fit=cover{% endif %}&amp;we&amp;output=webp&amp;q=75{%- endcapture -%}
-<img src="{{ resized }}" onerror="this.onerror=null;this.src='{{ original }}'" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
-{%- else -%}
-<img src="{{ original }}" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
-{%- endif -%}
+{%- comment -%} Параметр: src, sizes (дэлгэц дээр эзлэх өргөн), alt, eager=true бол шууд ачаална {%- endcomment -%}
+<img src="{% include img-url.html src=include.src w=960 %}" srcset="{% include img-url.html src=include.src w=480 %} 480w, {% include img-url.html src=include.src w=960 %} 960w, {% include img-url.html src=include.src w=1600 %} 1600w" sizes="{{ include.sizes }}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ include.src | relative_url }}'" alt="{{ include.alt | escape }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>

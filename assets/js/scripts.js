@@ -3,11 +3,10 @@
   var button = document.querySelector(".menu-button");
   var menu = document.getElementById("menu");
   button.addEventListener("click", function () {
-    var open = menu.classList.toggle("open");
-    button.setAttribute("aria-expanded", open);
+    button.setAttribute("aria-expanded", menu.classList.toggle("open"));
   });
 
-  // Зургийн цомог: зураг дээр дарахад томоор харуулна
+  // Зургийн цомог: жижиг зургийг шууд томруулж үзүүлээд, том хувилбар ирмэгц солино
   var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
   if (!links.length || !window.HTMLDialogElement) return;
 
@@ -21,15 +20,35 @@
     '<button type="button" data-step="1">Дараах</button>' +
     '<button type="button" data-close>Хаах</button></div>';
   document.body.appendChild(box);
+  var view = box.querySelector("img");
 
+  function at(index) {
+    return links[(index + links.length) % links.length];
+  }
+  function load(link, done) {
+    var big = new Image();
+    big.onload = function () { if (done) done(big.src); };
+    big.onerror = function () { if (done) done(link.getAttribute("data-original")); };
+    big.src = link.href;
+  }
   function show(index) {
     current = (index + links.length) % links.length;
-    var img = box.querySelector("img");
-    img.src = links[current].href;
-    img.alt = links[current].querySelector("img").alt;
+    var link = links[current];
+    var thumb = link.querySelector("img");
+    view.src = thumb.currentSrc || thumb.src;
+    view.alt = thumb.alt;
     box.querySelector("span").textContent = current + 1 + " / " + links.length;
+    load(link, function (src) {
+      if (links[current] !== link) return;
+      view.src = src;
+      load(at(current + 1));
+      load(at(current - 1));
+    });
   }
+
   links.forEach(function (link, i) {
+    // Хулгана ойртуулах эсвэл хуруугаар дарж эхлэхэд л том зургийг татаж эхэлнэ
+    link.addEventListener("pointerenter", function () { load(link); }, { once: true });
     link.addEventListener("click", function (event) {
       event.preventDefault();
       show(i);
@@ -44,5 +63,13 @@
   box.addEventListener("keydown", function (event) {
     if (event.key === "ArrowLeft") show(current - 1);
     if (event.key === "ArrowRight") show(current + 1);
+  });
+
+  // Утсан дээр хажуу тийш шудрах
+  var startX = 0;
+  box.addEventListener("touchstart", function (event) { startX = event.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", function (event) {
+    var moved = event.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
   });
 })();

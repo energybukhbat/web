@@ -1,0 +1,13 @@
+{%- comment -%}
+  Зургийн жижигрүүлсэн хувилбарын хаяг. Параметр: src, w (480, 960, 1600).
+  1) bin/images.sh-ээр бэлдсэн файл байвал түүнийг, 2) шинээр оруулсан зураг бол weserv.nl-ээр багасгаж өгнө.
+{%- endcomment -%}
+{%- assign img_ext = include.src | split: "." | last -%}
+{%- assign img_dot = "." | append: img_ext -%}
+{%- assign img_tail = "-" | append: include.w | append: ".webp" -%}
+{%- assign img_local = include.src | replace: img_dot, img_tail | replace_first: "/images/", "/assets/img/" -%}
+{%- assign img_found = site.static_files | where: "path", img_local -%}
+{%- if img_found.size > 0 -%}{{ img_local | relative_url }}
+{%- elsif jekyll.environment == "production" -%}https://images.weserv.nl/?url={{ include.src | absolute_url | remove: "https://" | url_encode }}&amp;w={{ include.w }}&amp;we&amp;output=webp&amp;q=74
+{%- else -%}{{ include.src | relative_url }}
+{%- endif -%}

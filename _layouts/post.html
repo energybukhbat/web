@@ -4,7 +4,7 @@ layout: default
 {% capture date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% endcapture %}
 {% include page-head.html lead=date %}
 <article class="container section">
-  {% if page.cover %}<p class="post-photo">{% include img.html src=page.cover w=1400 alt=page.title %}</p>{% endif %}
+  {% if page.cover %}<p class="post-photo">{% include img.html src=page.cover sizes="(min-width: 900px) 860px, 94vw" alt=page.title eager=true %}</p>{% endif %}
   <div class="content">{{ content }}</div>
-  <p class="after"><a href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
+  <p class="after"><a class="button button-quiet" href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
 </article>

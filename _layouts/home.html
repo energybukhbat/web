@@ -2,8 +2,8 @@
 layout: default
 ---
 <section class="hero">
-  {% if page.cover %}{% include img.html src=page.cover w=2000 alt="" eager=true %}{% endif %}
-  <div class="container hero-text">
+  {% if page.cover %}{% include img.html src=page.cover sizes="(max-width: 639px) 80vw, 100vw" alt="" eager=true %}{% endif %}
+  <div class="hero-text">
     <h1>{{ page.title }}</h1>
     <div class="lead">{{ content }}</div>
     <p class="actions">
@@ -14,13 +14,11 @@ layout: default
 </section>
 
 {% if page.stats %}
-<div class="stats">
-  <dl class="container">
-    {%- for stat in page.stats %}
-    <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
-    {%- endfor %}
-  </dl>
-</div>
+<dl class="stats container">
+  {%- for stat in page.stats %}
+  <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+  {%- endfor %}
+</dl>
 {% endif %}
 
 <section class="section container">
@@ -28,8 +26,8 @@ layout: default
   {% include service-cards.html %}
 </section>
 
-<section class="section section-tint">
-  <div class="container split">
+<section class="container">
+  <div class="panel">
     <h2>Бидний давуу тал</h2>
     <dl class="features">
       {%- for feature in site.data.features %}
@@ -40,11 +38,11 @@ layout: default
 </section>
 
 <section class="section container split">
-  <div>
+  <div class="aside">
     <h2>Гүйцэтгэсэн ажлууд</h2>
-    <p><a href="{{ '/about/#projects' | relative_url }}">Бүх ажлыг үзэх</a></p>
+    <p><a class="button button-quiet" href="{{ '/about/#projects' | relative_url }}">Бүх ажлыг үзэх</a></p>
   </div>
-  <ul class="projects">
+  <ul class="rows">
     {%- for project in site.data.projects limit: 4 %}
     <li><span class="year">{{ project.year }}</span><div><h3>{{ project.title }}</h3><p>{{ project.description }}</p></div></li>
     {%- endfor %}
@@ -52,11 +50,13 @@ layout: default
 </section>
 
 {% if site.news.size > 0 %}
-<section class="section section-line container split">
-  <div>
+<section class="section section-last container split">
+  <div class="aside">
     <h2>Мэдээ</h2>
-    <p><a href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
+    <p><a class="button button-quiet" href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
   </div>
   {% include news-list.html limit=3 %}
 </section>
 {% endif %}
+
+{% include cta.html %}

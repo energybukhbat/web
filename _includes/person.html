@@ -1,6 +1,6 @@
 <li{% if person.promoted %} class="lead-person"{% endif %}>
   {%- if person.photo %}
-  <span class="portrait">{% include img.html src=person.photo w=240 h=240 alt=person.title %}</span>
+  <span class="portrait">{% include img.html src=person.photo sizes="88px" alt=person.title %}</span>
   {%- endif %}
   <div>
     <h2>{{ person.title }}</h2>

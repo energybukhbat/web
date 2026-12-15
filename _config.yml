@@ -45,3 +45,4 @@ exclude:
   - LICENSE
   - README.md
   - netlify.toml
+  - bin
