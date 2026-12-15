@@ -28,7 +28,7 @@
 {{ content }}
   </main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/scripts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script data-cfasync="false" defer src="{{ '/assets/js/scripts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% include google-analytics.html %}
 </body>
 </html>

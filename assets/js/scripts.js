@@ -1,4 +1,19 @@
 (function () {
+  // Жижигрүүлсэн зураг ачаалагдахгүй бол эх зургийг харуулна
+  function useOriginal(img) {
+    var original = img.getAttribute("data-fallback");
+    if (!original) return;
+    img.removeAttribute("data-fallback");
+    img.removeAttribute("srcset");
+    img.src = original;
+  }
+  document.addEventListener("error", function (event) {
+    if (event.target.tagName === "IMG") useOriginal(event.target);
+  }, true);
+  document.querySelectorAll("img[data-fallback]").forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) useOriginal(img);
+  });
+
   // Гар утасны цэс
   var button = document.querySelector(".menu-button");
   var menu = document.getElementById("menu");
