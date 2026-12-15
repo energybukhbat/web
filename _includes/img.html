@@ -1,0 +1,8 @@
+{%- comment -%} Зургийг weserv.nl-ээр багасгаж үзүүлнэ; тэр нь ажиллахгүй бол эх зургийг харуулна. w заавал, h байвал тайрна. {%- endcomment -%}
+{%- assign original = include.src | relative_url -%}
+{%- if jekyll.environment == "production" -%}
+{%- capture resized -%}https://images.weserv.nl/?url={{ include.src | absolute_url | remove: "https://" | url_encode }}&amp;w={{ include.w }}{% if include.h %}&amp;h={{ include.h }}&amp;fit=cover{% endif %}&amp;we&amp;output=webp&amp;q=75{%- endcapture -%}
+<img src="{{ resized }}" onerror="this.onerror=null;this.src='{{ original }}'" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+{%- else -%}
+<img src="{{ original }}" alt="{{ include.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %}>
+{%- endif -%}

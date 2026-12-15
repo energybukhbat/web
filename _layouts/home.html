@@ -1,69 +1,62 @@
 ---
 layout: default
-bodyClass: "page-home"
 ---
-
-<div class="intro">
-  <div class="container">
-    <div class="row justify-content-start">
-      <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
-        {{ content }}
-        {% if page.show_call_box %}
-          {% include call.html show_button=true %}
-        {% endif %}
-      </div>
-      {% if page.intro_image %}
-      <div class="col-12 col-md-5 col-lg-6 order-1 order-md-2 position-relative">
-        <img alt="{{ page.title }}" class="intro-image{% if page.intro_image_absolute %} intro-image-absolute{% endif %}{% if page.intro_image_hide_on_mobile %} intro-image-hide-mobile{% endif %}" src="{{ page.intro_image | relURL }}" />
-      </div>
-      {% endif %}
-    </div>
+<section class="hero">
+  {% if page.cover %}{% include img.html src=page.cover w=2000 alt="" eager=true %}{% endif %}
+  <div class="container hero-text">
+    <h1>{{ page.title }}</h1>
+    <div class="lead">{{ content }}</div>
+    <p class="actions">
+      <a class="button" href="{{ '/contact/' | relative_url }}">Холбоо барих</a>
+      <a class="button button-light" href="{{ '/services/' | relative_url }}">Үйлчилгээтэй танилцах</a>
+    </p>
   </div>
-</div>
+</section>
 
-<div class="strip">
-  <div class="container pt-6 pb-6 pb-md-10">
-      <div class="row justify-content-start">
-	  {% for service in site.services %}
-      <div class="col-12 col-md-4 mb-1">
-        <div class="service service-summary">
-          <div class="service-content">
-            <h2 class="service-title">
-              <a href="{{ service.url | relative_url }}">{{ service.title }}</a>
-            </h2>
-            <p>{{ service.content | markdownify | strip_html | truncate: 100 }}</p>
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-auto">
-        <a class="button button-primary" href="{{ "services" | relative_url
-  }}">Үйлчилгээтэй танилцах</a>
-      </div>
-    </div>
+{% if page.stats %}
+<div class="stats">
+  <dl class="container">
+    {%- for stat in page.stats %}
+    <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+    {%- endfor %}
+  </dl>
+</div>
+{% endif %}
+
+<section class="section container">
+  <h2>Үйлчилгээ</h2>
+  {% include service-cards.html %}
+</section>
+
+<section class="section section-tint">
+  <div class="container split">
+    <h2>Бидний давуу тал</h2>
+    <dl class="features">
+      {%- for feature in site.data.features %}
+      <div><dt>{{ feature.title }}</dt><dd>{{ feature.description }}</dd></div>
+      {%- endfor %}
+    </dl>
   </div>
-</div>
+</section>
 
-{% if site.data.features %}
-<div class="strip strip-grey">
-  <div class="container pt-6 pb-6 pt-md-10 pb-md-10">
-    <div class="row justify-content-center">
-
-      {% for feature in site.data.features %}
-      <div class="col-12 col-md-6 col-lg-4 mb-2">
-        <div class="feature">
-          {% if feature.image %}
-          <div class="feature-image"><img alt="{{ feature.title }} logo" src="{{ feature.image.url | relative_url }}" width="{{ feature.image.width }}" height="{{ feature.image.height }}" /></div>
-          {% endif %}
-          <h2 class="feature-title">{{ feature.title }}</h2>
-          <div class="feature-content">{{ feature.description }}</div>
-        </div>
-      </div>
-      {% endfor %}
-
-    </div>
+<section class="section container split">
+  <div>
+    <h2>Гүйцэтгэсэн ажлууд</h2>
+    <p><a href="{{ '/about/#projects' | relative_url }}">Бүх ажлыг үзэх</a></p>
   </div>
-</div>
+  <ul class="projects">
+    {%- for project in site.data.projects limit: 4 %}
+    <li><span class="year">{{ project.year }}</span><div><h3>{{ project.title }}</h3><p>{{ project.description }}</p></div></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{% if site.news.size > 0 %}
+<section class="section section-line container split">
+  <div>
+    <h2>Мэдээ</h2>
+    <p><a href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
+  </div>
+  {% include news-list.html limit=3 %}
+</section>
 {% endif %}

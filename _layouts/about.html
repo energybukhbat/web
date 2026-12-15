@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% include page-head.html lead=content %}
+{% if page.cover %}<div class="container banner">{% include img.html src=page.cover w=1600 alt="" eager=true %}</div>{% endif %}
+
+<section class="section container" id="licenses">
+  <h2>Гэрчилгээ, тусгай зөвшөөрөл</h2>
+  {%- for license in site.data.licenses %}
+  <div class="license split">
+    <div>
+      <h3>{{ license.title }}</h3>
+      {% if license.file %}<p><a href="{{ license.file | relative_url }}" target="_blank" rel="noopener">Баримтыг үзэх (PDF)</a></p>{% endif %}
+    </div>
+    <dl class="facts">
+      {%- for fact in license.facts %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.value | newline_to_br }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+  {%- endfor %}
+</section>
+
+<section class="section section-tint" id="projects">
+  <div class="container">
+    <h2>Гүйцэтгэсэн ажлууд</h2>
+    {%- assign years = site.data.projects | group_by: "year" | sort: "name" | reverse %}
+    {%- for group in years %}
+    <div class="split year-group">
+      <h3 class="year">{{ group.name }} он</h3>
+      <ul class="projects">
+        {%- for project in group.items %}
+        <li><div><h4>{{ project.title }}</h4><p>{{ project.description }}</p></div></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

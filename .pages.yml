@@ -1,0 +1,186 @@
+# Pages CMS (https://pagescms.org) – агуулга засах маягтын тохиргоо.
+# Энд бүртгэгдсэн талбарууд л редакторт харагдана.
+media:
+  - name: images
+    label: Зураг
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 15MB
+  - name: docs
+    label: Баримт бичиг (PDF)
+    input: assets/docs
+    output: /assets/docs
+    extensions: [pdf]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+  config: false
+
+content:
+  - name: news
+    label: Мэдээ
+    type: collection
+    path: _news
+    filename: 'news-{year}{month}{day}-{hour}{minute}{second}.md'
+    create: { label: Мэдээ нэмэх }
+    view:
+      primary: title
+      fields: [title, date]
+      search: [title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Гарчиг, type: string, required: true }
+      - { name: date, label: Огноо, type: date, required: true }
+      - { name: cover, label: Зураг, type: image, options: { media: images } }
+      - { name: body, label: Бичвэр, type: rich-text, options: { media: images } }
+
+  - name: services
+    label: Үйлчилгээ
+    type: collection
+    path: _services
+    filename: 'service-{year}{month}{day}-{hour}{minute}{second}.md'
+    create: { label: Үйлчилгээ нэмэх }
+    view:
+      primary: title
+      fields: [title, weight]
+      default: { sort: weight, order: asc }
+    fields:
+      - { name: title, label: Нэр, type: string, required: true }
+      - { name: summary, label: Товч тайлбар, type: string, required: true, description: Картан дээр болон гарчгийн доор харагдана }
+      - { name: cover, label: Нүүр зураг, type: image, options: { media: images } }
+      - { name: body, label: Дэлгэрэнгүй бичвэр, type: rich-text, options: { media: images } }
+      - { name: gallery, label: Зургийн цомог, type: image, options: { media: images, multiple: true } }
+      - { name: weight, label: Дараалал, type: number, required: true, default: 10, description: Бага тоо нь түрүүнд харагдана }
+
+  - name: projects
+    label: Гүйцэтгэсэн ажлууд
+    type: file
+    path: _data/projects.yml
+    list: true
+    fields:
+      - { name: year, label: Он, type: number, required: true }
+      - { name: title, label: Ажлын нэр, type: string, required: true, description: Хамгийн шинэ ажлаа жагсаалтын эхэнд байрлуулна. Эхний 4 нь нүүр хуудсанд харагдана }
+      - { name: description, label: Тайлбар, type: text }
+
+  - name: team
+    label: Хамт олон
+    type: collection
+    path: _team
+    filename: 'member-{year}{month}{day}-{hour}{minute}{second}.md'
+    create: { label: Ажилтан нэмэх }
+    view:
+      primary: title
+      fields: [title, jobtitle, weight]
+      search: [title, jobtitle]
+      default: { sort: weight, order: asc }
+    fields:
+      - { name: title, label: Овог нэр, type: string, required: true }
+      - { name: jobtitle, label: Албан тушаал, type: string, required: true }
+      - { name: grade, label: Мэргэшлийн зэрэг, type: string }
+      - { name: years, label: Ажилласан жил, type: number }
+      - { name: photo, label: Зураг, type: image, options: { media: images } }
+      - { name: promoted, label: Жагсаалтын эхэнд том харуулах, type: boolean, default: false }
+      - { name: weight, label: Дараалал, type: number, required: true, default: 100, description: Бага тоо нь түрүүнд харагдана }
+
+  - name: tools
+    label: Багаж хэрэгсэл
+    type: file
+    path: _data/tools.yml
+    list: true
+    fields:
+      - { name: title, label: Бүлгийн нэр, type: string, required: true }
+      - name: items
+        label: Багаж
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Нэр, type: string, required: true }
+          - { name: made, label: Үйлдвэрлэсэн улс ба он, type: string }
+
+  - name: licenses
+    label: Гэрчилгээ, зөвшөөрөл
+    type: file
+    path: _data/licenses.yml
+    list: true
+    fields:
+      - { name: title, label: Нэр, type: string, required: true }
+      - { name: file, label: PDF файл, type: file, options: { media: docs } }
+      - name: facts
+        label: Мэдээлэл
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Нэр, type: string, required: true }
+          - { name: value, label: Утга, type: text, required: true }
+
+  - name: contact
+    label: Холбоо барих мэдээлэл
+    type: file
+    path: _data/contact.yml
+    fields:
+      - { name: phones, label: Утас, type: string, list: true }
+      - { name: email, label: Имэйл, type: string, required: true }
+      - { name: address, label: Хаяг, type: text, required: true }
+      - name: hours
+        label: Ажиллах цаг
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Өдөр, type: string, required: true }
+          - { name: time, label: Цаг, type: string, required: true }
+      - { name: map, label: Google Maps холбоос, type: text, description: 'Google Maps → Share → Embed a map доторх src="..." хаяг' }
+
+  - name: pages
+    label: Хуудсууд
+    type: group
+    items:
+      - name: page-home
+        label: Нүүр хуудас
+        type: file
+        path: index.md
+        fields:
+          - { name: title, label: Гарчиг, type: string, required: true }
+          - { name: cover, label: Том зураг, type: image, options: { media: images } }
+          - { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }
+          - name: stats
+            label: Тоо баримт
+            type: object
+            list: true
+            fields:
+              - { name: value, label: Тоо, type: string, required: true }
+              - { name: label, label: Тайлбар, type: string, required: true }
+          - { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }
+      - name: features
+        label: Давуу тал (нүүр хуудас)
+        type: file
+        path: _data/features.yml
+        list: true
+        fields:
+          - { name: title, label: Гарчиг, type: string, required: true }
+          - { name: description, label: Тайлбар, type: text, required: true }
+      - name: page-about
+        label: Компанийн тухай
+        type: file
+        path: about.md
+        fields:
+          - { name: title, label: Гарчиг, type: string, required: true }
+          - { name: cover, label: Зураг, type: image, options: { media: images } }
+          - { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }
+          - { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }
+      - { name: page-services, label: Үйлчилгээ – гарчиг, type: file, path: services.md, fields: [{ name: title, label: Гарчиг, type: string, required: true }, { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }, { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }] }
+      - { name: page-team, label: Хамт олон – гарчиг, type: file, path: team.md, fields: [{ name: title, label: Гарчиг, type: string, required: true }, { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }, { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }] }
+      - { name: page-tools, label: Багаж хэрэгсэл – гарчиг, type: file, path: tools.md, fields: [{ name: title, label: Гарчиг, type: string, required: true }, { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }, { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }] }
+      - { name: page-news, label: Мэдээ – гарчиг, type: file, path: news.md, fields: [{ name: title, label: Гарчиг, type: string, required: true }, { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }, { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }] }
+      - { name: page-contact, label: Холбоо барих – нэмэлт бичвэр, type: file, path: contact.md, fields: [{ name: title, label: Гарчиг, type: string, required: true }, { name: body, label: Танилцуулга, type: rich-text, options: { media: false } }, { name: description, label: Хайлтын тайлбар, type: text, description: Google-ийн хайлтын үр дүнд харагдана }] }
+      - name: social
+        label: Сошиал холбоосууд
+        type: file
+        path: _data/social.yml
+        list: true
+        fields:
+          - { name: name, label: Нэр, type: string, required: true }
+          - { name: link, label: Холбоос, type: string, required: true }

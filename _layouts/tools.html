@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% capture lead %}{{ content | strip }}{% endcapture %}
+{% if lead == "" %}{% include page-head.html %}{% else %}{% include page-head.html lead=lead %}{% endif %}
+<div class="container section">
+  {%- for group in site.data.tools %}
+  <div class="split tools">
+    <h2>{{ group.title }}</h2>
+    <table>
+      <thead><tr><th scope="col">Багаж</th><th scope="col">Үйлдвэрлэсэн</th></tr></thead>
+      <tbody>
+        {%- for tool in group.items %}
+        <tr><td>{{ tool.name }}</td><td>{{ tool.made }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  {%- endfor %}
+</div>

@@ -1,17 +1,23 @@
 ---
-title: Contact
 layout: default
-bodyClass: "page-contact"
 ---
-
-<div class="container pb-6 pt-6 pt-md-10 pb-md-10">
-    <div class="row justify-content-start">
-        <div class="col-12 col-md-8">
-            <div class="service service-single">
-                <h1 class="title">{{page.title}}</h1>
-		{% include call.html show_button=false %}
-                <div class="content mt-4">{{content}}</div>
-            </div>
-        </div>
-    </div>
+{% assign contact = site.data.contact %}
+{% include page-head.html %}
+<div class="container section contact">
+  <div>
+    <h2>Утас</h2>
+    <p class="phones phones-large">{% include phones.html %}</p>
+    <h2>Имэйл</h2>
+    <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+    <h2>Хаяг</h2>
+    <p>{{ contact.address }}</p>
+    <h2>Ажиллах цаг</h2>
+    <ul class="hours">
+      {%- for row in contact.hours %}
+      <li>{{ row.days }}, {{ row.time }}</li>
+      {%- endfor %}
+    </ul>
+    <div class="content">{{ content }}</div>
+  </div>
+  {% if contact.map %}<iframe src="{{ contact.map }}" title="Байршлын зураг" loading="lazy" allowfullscreen></iframe>{% endif %}
 </div>

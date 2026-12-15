@@ -1,0 +1,3 @@
+{%- for phone in site.data.contact.phones -%}
+<a href="tel:+976{{ phone | remove: ' ' | remove: '-' | remove: '+976' }}">{{ phone }}</a>
+{% endfor -%}

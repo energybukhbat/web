@@ -1,0 +1,12 @@
+{%- assign services = site.services | sort: "weight" -%}
+<div class="services">
+  {%- for service in services %}
+  <a class="service-card" href="{{ service.url | relative_url }}">
+    {%- if service.cover %}
+    <span class="photo">{% include img.html src=service.cover w=900 alt="" %}</span>
+    {%- endif %}
+    <span class="service-title">{{ service.title }}</span>
+    <span class="service-summary">{{ service.summary }}</span>
+  </a>
+  {%- endfor %}
+</div>

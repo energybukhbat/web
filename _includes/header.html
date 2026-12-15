@@ -1,12 +1,7 @@
-<div class='header'>
-  <div class="container">
-    <div class="logo">
-      <a href="{{ site.url }}"><img width="{{ site.logo.desktop_width }}" height="{{ site.logo.desktop_height }}" alt="{{ site.title }}" src="{{ site.logo.desktop | relative_url }}" /></a>
-    </div>
-    <div class="logo-mobile">
-      <a href="{{ site.url }}"><img width="{{ site.logo.mobile_width }}" height="{{ site.logo.mobile_height }}" alt="{{ site.title }}" src="{{ site.logo.mobile | relative_url }}" /></a>
-    </div>
-    {% include main-menu.html %}
-    {% include hamburger.html %}
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/logo.png' | relative_url }}" alt="{{ site.title }}"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Цэс</button>
+    <nav id="menu" class="menu" aria-label="Үндсэн цэс">{% include menu.html %}</nav>
   </div>
-</div>
+</header>
