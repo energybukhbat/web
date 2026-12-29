@@ -135,6 +135,8 @@ h3.year { font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
 .content blockquote { margin-inline: 0; padding: 20px 24px; background: var(--tint); border-radius: 16px; }
 .after { margin-top: 48px; }
 .post, .page-head:has(+ .post) { max-width: calc(860px + 2 * var(--edge)); }
+.page-head:has(+ .post) h1 { max-width: none; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; }
+.page-head:has(+ .post) .lead { margin-top: 12px; font-size: 1.0625rem; }
 .post .content { max-width: none; text-align: justify; hyphens: auto; }
 .post .thumbs { margin-top: 32px; }
 .post .thumbs a { width: clamp(100px, 28vw, 160px); }
