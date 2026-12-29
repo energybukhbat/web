@@ -35,7 +35,7 @@ content:
     fields:
       - { name: title, label: Гарчиг, type: string, required: true }
       - { name: date, label: Огноо, type: date, required: true }
-      - { name: cover, label: Нүүр зураг, type: image, options: { media: images } }
+      - { name: cover, label: Нүүр зураг, type: image, options: { media: images }, description: Мэдээний жагсаалтад болон бичвэрийн төгсгөлд жижгээр харагдана }
       - { name: body, label: Бичвэр, type: rich-text, options: { media: images } }
       - { name: gallery, label: Зургийн цомог, type: image, options: { media: images, multiple: true }, description: Олон зураг сонгож болно. Бичвэрийн төгсгөлд жижгээр цувж харагдаад, дарахад томорно }
 

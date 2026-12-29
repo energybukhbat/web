@@ -138,8 +138,6 @@ h3.year { font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
 .post .content { max-width: none; text-align: justify; hyphens: auto; }
 .post .thumbs { margin-top: 32px; }
 .post .thumbs a { width: clamp(100px, 28vw, 160px); }
-.post-photo { margin-bottom: 36px; }
-.post-photo img { width: 100%; border-radius: var(--round); }
 
 .gallery-title { margin: clamp(56px, 7vw, 96px) 0 28px; }
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; gap: var(--gap); }

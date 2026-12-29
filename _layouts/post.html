@@ -4,8 +4,10 @@ layout: default
 {% capture date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% endcapture %}
 {% include page-head.html lead=date %}
 <article class="container section post">
-  {% if page.cover %}<p class="post-photo">{% include img.html src=page.cover sizes="(min-width: 900px) 860px, 94vw" alt=page.title eager=true %}</p>{% endif %}
   <div class="content">{{ content }}</div>
-  {% include thumbs.html photos=page.gallery title=page.title %}
+  {%- comment -%} Нүүр зураг, цомгийн зургууд хамтдаа текстийн төгсгөлд жижгээр {%- endcomment -%}
+  {%- assign photos = page.cover | split: "|" %}
+  {%- if page.gallery.size > 0 %}{% assign photos = photos | concat: page.gallery | uniq %}{% endif %}
+  {% include thumbs.html photos=photos title=page.title %}
   <p class="after"><a class="button button-quiet" href="{{ '/news/' | relative_url }}">Бүх мэдээ</a></p>
 </article>
