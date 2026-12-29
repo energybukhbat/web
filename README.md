@@ -34,3 +34,20 @@
 - Зураг хурдасгах: `sh bin/images.sh` (шинэ зургийн жижиг хувилбаруудыг `assets/img/`-д бэлдэнэ; ажиллуулаагүй үед weserv.nl-ээр дамжиж багасна)
 - Редакторын маягт: `.pages.yml`
 - Өөрийн компьютер дээр ажиллуулах: `bundle install && bundle exec jekyll serve`
+
+### Аюулгүй байдлын header
+
+GitHub Pages өөрөө header тохируулах боломжгүй тул эдгээрийг Cloudflare дээр тохируулсан: `energybukhbat.mn` → **Rules** → **Security headers** (Response Header Transform Rule). Репозитор дотор хадгалагдахгүй.
+
+| Header | Утга |
+| --- | --- |
+| `Content-Security-Policy` | `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.weserv.nl; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` |
+| `Strict-Transport-Security` | `max-age=31536000` |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Cross-Origin-Opener-Policy` | `same-origin` |
+
+- Гаднын үйлчилгээ (YouTube, чат, Google Analytics г.м.) нэмбэл хаягийг нь `Content-Security-Policy`-д нэмэхгүй бол хөтөч блоклоно.
+- HTML дотор шууд бичсэн `<script>`, `<style>`, `style="..."` мөн ажиллахгүй. Тиймээс `google_analytics_id`-г идэвхжүүлэхээс өмнө `_includes/google-analytics.html`-ийн кодыг тусдаа файл болгоно.
+- Шалгах: <https://developer.mozilla.org/en-US/observatory/analyze?host=www.energybukhbat.mn>
