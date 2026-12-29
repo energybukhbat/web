@@ -1,0 +1,39 @@
+{%- comment -%}
+  Хамтрагч байгууллагууд (_data/partners.yml). Хоосон бол юу ч харагдахгүй.
+  4-өөс олон бол гүйж харагдана: гүйлт тасрахгүйн тулд жагсаалтыг дэлгэц дүүртэл давтаж, хоёр ижил хэсэг болгоно.
+{%- endcomment -%}
+{%- assign partners = site.data.partners -%}
+{%- if partners.size > 0 -%}
+{%- assign repeat = 1 -%}
+{%- assign halves = 1 -%}
+{%- if partners.size >= 4 -%}
+  {%- assign halves = 2 -%}
+  {%- assign repeat = 8.0 | divided_by: partners.size | ceil -%}
+{%- endif -%}
+<section class="section section-last container">
+  <h2>Хамтрагч байгууллагууд</h2>
+  <div class="partners{% if halves == 2 %} partners-moving{% endif %}">
+    <ul>
+      {%- for half in (1..halves) %}
+      {%- for round in (1..repeat) %}
+      {%- assign copy = true %}
+      {%- if half == 1 and round == 1 %}{% assign copy = false %}{% endif %}
+      {%- for partner in partners %}
+      {%- assign url = partner.url | strip %}
+      {%- if url and url != "" %}{% unless url contains "://" %}{% assign url = url | prepend: "https://" %}{% endunless %}{% endif %}
+      <li{% if copy %} class="copy" aria-hidden="true"{% endif %}>
+        {%- if url and url != "" %}<a href="{{ url | escape }}" target="_blank" rel="noopener"{% if copy %} tabindex="-1"{% endif %}>{% else %}<span>{% endif -%}
+        {%- if partner.logo and partner.logo != "" %}
+        {%- assign ext = partner.logo | split: "." | last | downcase -%}
+        <img src="{% if ext == 'svg' %}{{ partner.logo | relative_url }}{% else %}{% include img-url.html src=partner.logo w=480 %}{% endif %}" data-fallback="{{ partner.logo | relative_url }}" alt="">
+        {%- endif -%}
+        <b>{{ partner.name | escape }}</b>
+        {%- if url and url != "" %}</a>{% else %}</span>{% endif -%}
+      </li>
+      {%- endfor %}
+      {%- endfor %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif -%}

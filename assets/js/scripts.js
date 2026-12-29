@@ -21,9 +21,14 @@
     button.setAttribute("aria-expanded", menu.classList.toggle("open"));
   });
 
+  // Хамтрагчид: хэдэн байгууллага байхаас үл хамааран ижил хурдтай (секундэд 45px) гүйнэ
+  var partners = document.querySelector(".partners-moving ul");
+  if (partners) partners.style.setProperty("--time", Math.round(partners.scrollWidth / 2 / 45) + "s");
+
   // Зургийн цомог: жижиг зургийг шууд томруулж үзүүлээд, том хувилбар ирмэгц солино
-  var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
-  if (!links.length || !window.HTMLDialogElement) return;
+  var groups = document.querySelectorAll(".gallery, .thumbs, .zoom");
+  var links = []; // нээлттэй байгаа цомгийн зургууд
+  if (!groups.length || !window.HTMLDialogElement) return;
 
   var current = 0;
   var box = document.createElement("dialog");
@@ -61,13 +66,18 @@
     });
   }
 
-  links.forEach(function (link, i) {
-    // Хулгана ойртуулах эсвэл хуруугаар дарж эхлэхэд л том зургийг татаж эхэлнэ
-    link.addEventListener("pointerenter", function () { load(link); }, { once: true });
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      show(i);
-      box.showModal();
+  groups.forEach(function (group) {
+    var own = Array.prototype.slice.call(group.querySelectorAll("a"));
+    own.forEach(function (link, i) {
+      // Хулгана ойртуулах эсвэл хуруугаар дарж эхлэхэд л том зургийг татаж эхэлнэ
+      link.addEventListener("pointerenter", function () { load(link); }, { once: true });
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        links = own;
+        box.querySelectorAll("[data-step], span").forEach(function (item) { item.hidden = own.length < 2; });
+        show(i);
+        box.showModal();
+      });
     });
   });
   box.addEventListener("click", function (event) {

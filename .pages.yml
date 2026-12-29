@@ -35,8 +35,9 @@ content:
     fields:
       - { name: title, label: Гарчиг, type: string, required: true }
       - { name: date, label: Огноо, type: date, required: true }
-      - { name: cover, label: Зураг, type: image, options: { media: images } }
+      - { name: cover, label: Нүүр зураг, type: image, options: { media: images } }
       - { name: body, label: Бичвэр, type: rich-text, options: { media: images } }
+      - { name: gallery, label: Зургийн цомог, type: image, options: { media: images, multiple: true }, description: Олон зураг сонгож болно. Бичвэрийн төгсгөлд жижгээр цувж харагдаад, дарахад томорно }
 
   - name: services
     label: Үйлчилгээ
@@ -65,6 +66,17 @@ content:
       - { name: year, label: Он, type: number, required: true }
       - { name: title, label: Ажлын нэр, type: string, required: true, description: Хамгийн шинэ ажлаа жагсаалтын эхэнд байрлуулна. Эхний 4 нь нүүр хуудсанд харагдана }
       - { name: description, label: Тайлбар, type: text }
+      - { name: photos, label: Зураг, type: image, options: { media: images, multiple: true }, description: Олон зураг сонгож болно. Жижгээр харагдаж, дарахад томорно }
+
+  - name: partners
+    label: Хамтрагч байгууллагууд
+    type: file
+    path: _data/partners.yml
+    list: true
+    fields:
+      - { name: name, label: Байгууллагын нэр, type: string, required: true }
+      - { name: logo, label: Лого, type: image, options: { media: images } }
+      - { name: url, label: Вэб хаяг, type: string, description: 'Жишээ нь https://example.mn' }
 
   - name: team
     label: Хамт олон
@@ -183,5 +195,5 @@ content:
         path: _data/social.yml
         list: true
         fields:
-          - { name: name, label: Нэр, type: string, required: true }
-          - { name: link, label: Холбоос, type: string, required: true }
+          - { name: name, label: Нэр, type: string, required: true, description: 'Жишээ нь Facebook, Telegram, Viber' }
+          - { name: link, label: Холбоос, type: string, required: true, description: 'Facebook: хуудасны бүтэн хаяг. Telegram: https://t.me/нэр. Viber: viber://chat?number=%2B976XXXXXXXX' }

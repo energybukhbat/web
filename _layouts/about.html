@@ -1,8 +1,15 @@
 ---
 layout: default
 ---
-{% include page-head.html lead=content %}
-{% if page.cover %}<div class="container banner">{% include img.html src=page.cover sizes="(min-width: 1360px) 1280px, 94vw" alt="" eager=true %}</div>{% endif %}
+<div class="page-head container{% if page.cover %} about-head{% endif %}">
+  <div>
+    <h1>{{ page.title }}</h1>
+    <div class="lead">{{ content }}</div>
+  </div>
+  {%- if page.cover %}
+  <div class="zoom"><a href="{% include img-url.html src=page.cover w=1600 %}" data-original="{{ page.cover | relative_url }}">{% include img.html src=page.cover sizes="(min-width: 1000px) 440px, 94vw" alt=site.title eager=true %}</a></div>
+  {%- endif %}
+</div>
 
 <section class="section container" id="licenses">
   <h2>Гэрчилгээ, тусгай зөвшөөрөл</h2>
@@ -30,7 +37,7 @@ layout: default
       <h3 class="year">{{ group.name }} он</h3>
       <ul class="rows">
         {%- for project in group.items %}
-        <li><div><h4>{{ project.title }}</h4><p>{{ project.description }}</p></div></li>
+        <li><div><h4>{{ project.title }}</h4><p>{{ project.description }}</p>{% include thumbs.html photos=project.photos title=project.title %}</div></li>
         {%- endfor %}
       </ul>
     </div>

@@ -1,12 +1,17 @@
 {%- assign posts = site.news | sort: "date" | reverse -%}
 <ul class="rows">
   {%- for post in posts limit: include.limit %}
+  {%- assign thumb = post.cover %}
+  {%- if thumb == nil or thumb == "" %}{% assign thumb = post.gallery | first %}{% endif %}
   <li>
     <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
     <div>
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
       <p>{{ post.content | markdownify | strip_html | truncate: 180 }}</p>
     </div>
+    {%- if thumb and thumb != "" %}
+    <a class="news-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include img.html src=thumb sizes="(min-width: 640px) 180px, 104px" alt="" %}</a>
+    {%- endif %}
   </li>
   {%- endfor %}
 </ul>

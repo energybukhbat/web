@@ -9,6 +9,19 @@ layout: default
     <p class="phones phones-large">{% include phones.html %}</p>
     <h2>Имэйл</h2>
     <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+    {%- comment -%} Github нь сайтын кодын холбоос тул зөвхөн хуудасны хөлд харагдана {%- endcomment -%}
+    {%- capture social %}
+    {%- for item in site.data.social %}
+    {%- unless item.link contains "github.com" %}
+      <li><a href="{{ item.link | escape }}" target="_blank" rel="noopener">{{ item.name | escape }}</a></li>
+    {%- endunless %}
+    {%- endfor %}
+    {%- endcapture %}
+    {%- if social contains "<li>" %}
+    <h2>Сошиал хаяг</h2>
+    <ul class="social">{{ social }}
+    </ul>
+    {%- endif %}
     <h2>Хаяг</h2>
     <p>{{ contact.address }}</p>
     <h2>Ажиллах цаг</h2>

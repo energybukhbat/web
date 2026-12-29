@@ -1,0 +1,9 @@
+{%- comment -%} Жижиг зургууд, дарахад томорно (assets/js/scripts.js). Параметр: photos, title {%- endcomment -%}
+{%- if include.photos.size > 0 -%}
+<div class="thumbs">
+  {%- for photo in include.photos %}
+  {%- capture alt %}{{ include.title | strip }}, зураг {{ forloop.index }}{% endcapture %}
+  <a href="{% include img-url.html src=photo w=1600 %}" data-original="{{ photo | relative_url }}">{% include img.html src=photo sizes="160px" alt=alt %}</a>
+  {%- endfor %}
+</div>
+{%- endif -%}
